@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "CVog0LBNOAOz3XoSCdcSn88xEt6HtM7+BcH3Rs8quB4=",
+  "Source": "VehicleListener",
+  "BasePath": "_content/VehicleListener",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "VehicleListener\\wwwroot",
+      "Source": "VehicleListener",
+      "ContentRoot": "d:\\Projects\\C#\\cs.trv.rww.mapView\\wwwroot\\",
+      "BasePath": "_content/VehicleListener",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "d:\\Projects\\C#\\cs.trv.rww.mapView\\wwwroot\\index.html",
+      "SourceId": "VehicleListener",
+      "SourceType": "Discovered",
+      "ContentRoot": "d:\\Projects\\C#\\cs.trv.rww.mapView\\wwwroot\\",
+      "BasePath": "_content/VehicleListener",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
+    }
+  ]
+}

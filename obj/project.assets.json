@@ -1,0 +1,119 @@
+{
+  "version": 3,
+  "targets": {
+    "net8.0": {
+      "Digitraffic.Link.ETSI.EtsiLibrary/1.0.35": {
+        "type": "package",
+        "compile": {
+          "lib/net8.0/Digitraffic.ASN1.dll": {},
+          "lib/net8.0/Digitraffic.Link.ETSI.EtsiLibrary.dll": {},
+          "lib/net8.0/Digitraffic.Link.Interfaces.dll": {},
+          "lib/net8.0/Digitraffic.Security.SoftwareSecurityModule.dll": {},
+          "lib/net8.0/Digitraffic.Security.dll": {},
+          "lib/net8.0/Digitraffic.Utils.dll": {}
+        },
+        "runtime": {
+          "lib/net8.0/Digitraffic.ASN1.dll": {},
+          "lib/net8.0/Digitraffic.Link.ETSI.EtsiLibrary.dll": {},
+          "lib/net8.0/Digitraffic.Link.Interfaces.dll": {},
+          "lib/net8.0/Digitraffic.Security.SoftwareSecurityModule.dll": {},
+          "lib/net8.0/Digitraffic.Security.dll": {},
+          "lib/net8.0/Digitraffic.Utils.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Digitraffic.Link.ETSI.EtsiLibrary/1.0.35": {
+      "sha512": "zUheCKpZF28b8p7E4OyU2BRnrUSqEspvveaES3uCcTU9G8f4LdbKoV5D4/wsXnW89EBIzAc6Gw7IKJ4Sn5hGaw==",
+      "type": "package",
+      "path": "digitraffic.link.etsi.etsilibrary/1.0.35",
+      "files": [
+        ".nupkg.metadata",
+        "digitraffic.link.etsi.etsilibrary.1.0.35.nupkg.sha512",
+        "digitraffic.link.etsi.etsilibrary.nuspec",
+        "lib/net8.0/Digitraffic.ASN1.dll",
+        "lib/net8.0/Digitraffic.Link.ETSI.EtsiLibrary.dll",
+        "lib/net8.0/Digitraffic.Link.Interfaces.dll",
+        "lib/net8.0/Digitraffic.Security.SoftwareSecurityModule.dll",
+        "lib/net8.0/Digitraffic.Security.dll",
+        "lib/net8.0/Digitraffic.Utils.dll"
+      ]
+    }
+  },
+  "projectFileDependencyGroups": {
+    "net8.0": [
+      "Digitraffic.Link.ETSI.EtsiLibrary >= 1.0.35"
+    ]
+  },
+  "packageFolders": {
+    "C:\\Users\\SebastianDomarBolmst\\.nuget\\packages\\": {}
+  },
+  "project": {
+    "version": "1.0.0",
+    "restore": {
+      "projectUniqueName": "D:\\Projects\\C#\\cs.trv.rww.mapView\\VehicleListener.csproj",
+      "projectName": "VehicleListener",
+      "projectPath": "D:\\Projects\\C#\\cs.trv.rww.mapView\\VehicleListener.csproj",
+      "packagesPath": "C:\\Users\\SebastianDomarBolmst\\.nuget\\packages\\",
+      "outputPath": "D:\\Projects\\C#\\cs.trv.rww.mapView\\obj\\",
+      "projectStyle": "PackageReference",
+      "configFilePaths": [
+        "C:\\Users\\SebastianDomarBolmst\\AppData\\Roaming\\NuGet\\NuGet.Config"
+      ],
+      "originalTargetFrameworks": [
+        "net8.0"
+      ],
+      "sources": {
+        "https://api.nuget.org/v3/index.json": {}
+      },
+      "frameworks": {
+        "net8.0": {
+          "targetAlias": "net8.0",
+          "projectReferences": {}
+        }
+      },
+      "warningProperties": {
+        "warnAsError": [
+          "NU1605"
+        ]
+      },
+      "restoreAuditProperties": {
+        "enableAudit": "true",
+        "auditLevel": "low",
+        "auditMode": "direct"
+      }
+    },
+    "frameworks": {
+      "net8.0": {
+        "targetAlias": "net8.0",
+        "dependencies": {
+          "Digitraffic.Link.ETSI.EtsiLibrary": {
+            "target": "Package",
+            "version": "[1.0.35, )"
+          }
+        },
+        "imports": [
+          "net461",
+          "net462",
+          "net47",
+          "net471",
+          "net472",
+          "net48",
+          "net481"
+        ],
+        "assetTargetFallback": true,
+        "warn": true,
+        "frameworkReferences": {
+          "Microsoft.AspNetCore.App": {
+            "privateAssets": "none"
+          },
+          "Microsoft.NETCore.App": {
+            "privateAssets": "all"
+          }
+        },
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.416/PortableRuntimeIdentifierGraph.json"
+      }
+    }
+  }
+}

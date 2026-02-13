@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "TQ+Imr8luQs=",
+  "success": true,
+  "projectFilePath": "D:\\Projects\\C#\\cs.trv.rww.mapView\\VehicleListener.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\SebastianDomarBolmst\\.nuget\\packages\\digitraffic.link.etsi.etsilibrary\\1.0.35\\digitraffic.link.etsi.etsilibrary.1.0.35.nupkg.sha512"
+  ],
+  "logs": []
+}

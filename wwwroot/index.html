@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAM Vehicle Tracking</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        #map {
+            height: 100vh;
+            width: 100%;
+        }
+        
+        #info-panel {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            z-index: 1000;
+            min-width: 200px;
+        }
+        
+        #info-panel h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .vehicle-info {
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        
+        .vehicle-marker {
+            font-size: 24px;
+        }
+        
+        .status {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        .status.connected {
+            background-color: #4CAF50;
+        }
+        
+        .status.disconnected {
+            background-color: #f44336;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div id="info-panel">
+        <h3>CAM Vehicle Tracking</h3>
+        <div class="vehicle-info">
+            <span class="status disconnected" id="connection-status"></span>
+            <span id="connection-text">Connecting...</span>
+        </div>
+        <div class="vehicle-info">
+            Vehicles: <strong id="vehicle-count">0</strong>
+        </div>
+        <div class="vehicle-info">
+            Last Update: <span id="last-update">-</span>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        const map = L.map('map').setView([60.8823, 15.1205], 16);
+        
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 19
+        }).addTo(map);
+        
+        const vehicleMarkers = {};
+        
+        const createVehicleIcon = (heading, stationId) => {
+            const color = `hsl(${(stationId * 40) % 360}, 70%, 50%)`;
+            return L.divIcon({
+                html: `<div style="transform: rotate(${heading}deg); color: ${color}; text-shadow: 0 0 3px white;" class="vehicle-marker">▲</div>`,
+                className: 'vehicle-icon',
+                iconSize: [30, 30],
+                iconAnchor: [15, 15]
+            });
+        };
+        
+        const eventSource = new EventSource('/api/vehicles/stream');
+        
+        eventSource.addEventListener('init', (event) => {
+            updateConnectionStatus(true);
+            const vehicles = JSON.parse(event.data);
+            updateVehicles(vehicles);
+        });
+        
+        eventSource.addEventListener('update', (event) => {
+            updateConnectionStatus(true);
+            const vehicles = JSON.parse(event.data);
+            updateVehicles(vehicles);
+        });
+        
+        eventSource.onerror = () => {
+            updateConnectionStatus(false);
+        };
+        
+        function updateVehicles(vehicles) {
+            const currentVehicleIds = new Set();
+            
+            vehicles.forEach(vehicle => {
+                currentVehicleIds.add(vehicle.stationId);
+                
+                const lat = vehicle.latitude;
+                const lon = vehicle.longitude;
+                const heading = vehicle.heading;
+                const speed = vehicle.speed.toFixed(1);
+                
+                if (vehicleMarkers[vehicle.stationId]) {
+                    vehicleMarkers[vehicle.stationId].setLatLng([lat, lon]);
+                    vehicleMarkers[vehicle.stationId].setIcon(createVehicleIcon(heading, vehicle.stationId));
+                    vehicleMarkers[vehicle.stationId].getPopup().setContent(
+                        `<b>Vehicle ${vehicle.stationId}</b><br>` +
+                        `Speed: ${speed} km/h<br>` +
+                        `Heading: ${heading.toFixed(1)}°<br>` +
+                        `Type: ${vehicle.stationType}`
+                    );
+                } else {
+                    const marker = L.marker([lat, lon], {
+                        icon: createVehicleIcon(heading, vehicle.stationId)
+                    }).addTo(map);
+                    
+                    marker.bindPopup(
+                        `<b>Vehicle ${vehicle.stationId}</b><br>` +
+                        `Speed: ${speed} km/h<br>` +
+                        `Heading: ${heading.toFixed(1)}°<br>` +
+                        `Type: ${vehicle.stationType}`
+                    );
+                    
+                    vehicleMarkers[vehicle.stationId] = marker;
+                }
+            });
+            
+            Object.keys(vehicleMarkers).forEach(id => {
+                if (!currentVehicleIds.has(parseInt(id))) {
+                    map.removeLayer(vehicleMarkers[id]);
+                    delete vehicleMarkers[id];
+                }
+            });
+            
+            document.getElementById('vehicle-count').textContent = vehicles.length;
+            document.getElementById('last-update').textContent = new Date().toLocaleTimeString();
+        }
+        
+        function updateConnectionStatus(connected) {
+            const statusEl = document.getElementById('connection-status');
+            const textEl = document.getElementById('connection-text');
+            
+            if (connected) {
+                statusEl.className = 'status connected';
+                textEl.textContent = 'Connected';
+            } else {
+                statusEl.className = 'status disconnected';
+                textEl.textContent = 'Disconnected';
+            }
+        }
+    </script>
+</body>
+</html>
